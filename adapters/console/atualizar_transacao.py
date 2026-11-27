@@ -12,7 +12,7 @@ class AtualizarTransacao:
 
         print("\nTransações cadastradas:")
         for transacao in transacoes:
-            print(f"ID: {transacao.id} | {transacao.descricao}")
+            print(f"ID: {transacao.id} | {transacao.descricao} | {transacao.valor} | {transacao.tipo}")
 
         transacao = self._selecionar_transacao(transacoes)
         if transacao is None:

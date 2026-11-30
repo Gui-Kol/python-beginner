@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import pytest
 
 from adapters.console.validacoes import converter_valor
@@ -7,21 +9,24 @@ class TestConverterValor:
     @pytest.mark.parametrize(
         ("texto", "esperado"),
         [
-            ("100", 100.0),
-            ("0,01", 0.01),
-            ("1500.50", 1500.5),
-            ("1.500,50", 1500.5),
-            ("R$ 1.500,50", 1500.5),
-            ("r$ 1.500,50", 1500.5),
-            ("R$1500,50", 1500.5),
-            ("1.500", 1500.0),
-            ("1.000.000", 1_000_000.0),
-            ("1.234.567,89", 1_234_567.89),
-            ("  250,75  ", 250.75),
+            ("100", Decimal("100")),
+            ("0,01", Decimal("0.01")),
+            ("1500.50", Decimal("1500.50")),
+            ("1.500,50", Decimal("1500.50")),
+            ("R$ 1.500,50", Decimal("1500.50")),
+            ("r$ 1.500,50", Decimal("1500.50")),
+            ("R$1500,50", Decimal("1500.50")),
+            ("1.500", Decimal("1500")),
+            ("1.000.000", Decimal("1000000")),
+            ("1.234.567,89", Decimal("1234567.89")),
+            ("  250,75  ", Decimal("250.75")),
         ],
     )
     def test_converte_formatos_aceitos(self, texto, esperado):
-        assert converter_valor(texto) == pytest.approx(esperado)
+        assert converter_valor(texto) == esperado
+
+    def test_retorna_decimal(self):
+        assert isinstance(converter_valor("10,50"), Decimal)
 
     @pytest.mark.parametrize("texto", ["", "   ", "R$", "r$ "])
     def test_converte_texto_vazio_em_erro(self, texto):

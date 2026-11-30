@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import pytest
 
 from adapters.console.atualizar_transacao import AtualizarTransacao
@@ -38,9 +40,10 @@ class TestAtualizar:
         AtualizarTransacao().atualizar([transacao])
 
         saida = capsys.readouterr().out
+        assert "ID: 1 | Original | R$ 100,00 | Entrada" in saida
         assert "Transação atualizada com sucesso!" in saida
         assert transacao.data == "02/02/2024"
-        assert transacao.valor == 250.75
+        assert transacao.valor == Decimal("250.75")
         assert transacao.tipo == "Saida"
         assert transacao.descricao == "Nova descrição"
 
@@ -51,7 +54,7 @@ class TestAtualizar:
 
         assert "Transação atualizada com sucesso!" in capsys.readouterr().out
         assert transacao.data == "01/01/2024"
-        assert transacao.valor == 100
+        assert transacao.valor == Decimal("100")
         assert transacao.tipo == "Entrada"
         assert transacao.descricao == "Original"
 
@@ -79,6 +82,6 @@ class TestAtualizar:
         assert "Valor inválido! Digite apenas números." in saida
         assert "Tipo inválido! Digite apenas Entrada ou Saída." in saida
         assert transacao.data == "02/02/2024"
-        assert transacao.valor == 200
+        assert transacao.valor == Decimal("200")
         assert transacao.tipo == "Entrada"
         assert transacao.descricao == "Original"

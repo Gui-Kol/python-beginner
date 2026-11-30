@@ -1,4 +1,8 @@
+from decimal import ROUND_HALF_UP, Decimal
+
+
 def formatar_moeda(valor):
+    valor = Decimal(str(valor)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
     texto = f"{valor:,.2f}"
     texto = texto.replace(",", "X").replace(".", ",").replace("X", ".")
     return f"R$ {texto}"

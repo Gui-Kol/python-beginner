@@ -1,4 +1,6 @@
 from adapters.console.formatacao import formatar_moeda
+from adapters.console.selecao import selecionar_transacao
+from adapters.console.textos import DATA_INVALIDA, TIPO_INVALIDO
 from adapters.console.validacoes import converter_valor
 from domain.validacoes import data_valida, normalizar_tipo
 
@@ -12,9 +14,16 @@ class AtualizarTransacao:
 
         print("\nTransações cadastradas:")
         for transacao in transacoes:
-            print(f"ID: {transacao.id} | {transacao.descricao} | {transacao.valor} | {transacao.tipo}")
+            print(
+                f"ID: {transacao.id} | {transacao.descricao} | "
+                f"{formatar_moeda(transacao.valor)} | {transacao.tipo}"
+            )
 
-        transacao = self._selecionar_transacao(transacoes)
+        transacao = selecionar_transacao(
+            transacoes,
+            "\nDigite o ID da transação (Enter para cancelar): ",
+            "ID não encontrado! Tente novamente.",
+        )
         if transacao is None:
             return
 
@@ -35,29 +44,6 @@ class AtualizarTransacao:
         print("Transação atualizada com sucesso!")
 
     @staticmethod
-    def _selecionar_transacao(transacoes):
-        while True:
-            entrada = input(
-                "\nDigite o ID da transação (Enter para cancelar): "
-            ).strip()
-
-            if entrada == "":
-                print("Operação cancelada.")
-                return None
-
-            try:
-                id_transacao = int(entrada)
-            except ValueError:
-                print("ID inválido! Digite um número inteiro.")
-                continue
-
-            for transacao in transacoes:
-                if transacao.id == id_transacao:
-                    return transacao
-
-            print("ID não encontrado! Tente novamente.")
-
-    @staticmethod
     def _ler_data(data_atual):
         while True:
             data = input("Nova data (dd/mm/aaaa): ").strip()
@@ -68,7 +54,7 @@ class AtualizarTransacao:
             if data_valida(data):
                 return data
 
-            print("Data inválida! Use o formato dd/mm/aaaa.")
+            print(DATA_INVALIDA)
 
     @staticmethod
     def _ler_valor(valor_atual):
@@ -96,7 +82,7 @@ class AtualizarTransacao:
             if tipo is not None:
                 return tipo
 
-            print("Tipo inválido! Digite apenas Entrada ou Saída.")
+            print(TIPO_INVALIDO)
 
     @staticmethod
     def _ler_descricao(descricao_atual):

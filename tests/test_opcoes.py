@@ -55,7 +55,9 @@ class TestEscolha:
 
         Opcoes().escolha()
 
-        assert f"Escolha inválida ({escolha})!" in capsys.readouterr().out
+        saida = capsys.readouterr().out
+        assert f"Escolha inválida ({escolha})!" in saida
+        assert "Digite um número entre 0 e 6." in saida
         assert controle_falso == []
 
     def test_sai_sem_chamar_o_controle_com_zero(self, capsys, responder, controle_falso):

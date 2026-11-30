@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import pytest
 
 from adapters.console.adicionar_transacao import AdicionarTransacao
@@ -20,7 +22,7 @@ class TestAdicionar:
 
         assert transacao.id == 1
         assert transacao.data == "01/01/2024"
-        assert transacao.valor == 1500.5
+        assert transacao.valor == Decimal("1500.50")
         assert transacao.tipo == "Saida"
         assert transacao.descricao == "Mercado"
 
@@ -42,7 +44,7 @@ class TestAdicionar:
         assert "Valor inválido! Digite apenas números." in saida
         assert "Tipo inválido! Digite apenas Entrada ou Saída." in saida
         assert transacao.data == "01/01/2024"
-        assert transacao.valor == 10
+        assert transacao.valor == Decimal("10")
         assert transacao.tipo == "Entrada"
         assert transacao.descricao == ""
 

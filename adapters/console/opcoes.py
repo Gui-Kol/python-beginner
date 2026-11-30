@@ -13,7 +13,7 @@ class Opcoes:
                 print("Saindo do sistema...")
                 break
             if escolha < 0 or escolha > 6:
-                print(f"\nEscolha inválida ({escolha})! Digite um número entre 0 e 5.")
+                print(f"\nEscolha inválida ({escolha})! Digite um número entre 0 e 6.")
                 continue
             controle.controle(escolha)
 

@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import pytest
 
 from adapters.console.formatacao import formatar_moeda, imprimir_transacao
@@ -14,6 +16,9 @@ class TestFormatarMoeda:
             (1500.5, "R$ 1.500,50"),
             (1234567.89, "R$ 1.234.567,89"),
             (-1500.25, "R$ -1.500,25"),
+            (Decimal("1.005"), "R$ 1,01"),
+            (Decimal("2.665"), "R$ 2,67"),
+            (Decimal("1234567.89"), "R$ 1.234.567,89"),
         ],
     )
     def test_formata_valores_no_padrao_brasileiro(self, valor, esperado):

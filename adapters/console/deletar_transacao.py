@@ -1,4 +1,5 @@
 from adapters.console.formatacao import imprimir_transacao
+from adapters.console.selecao import selecionar_transacao
 
 
 class DeletarTransacao:
@@ -10,22 +11,19 @@ class DeletarTransacao:
         for transacao in transacoes:
             imprimir_transacao(transacao)
 
-        try:
-            id_transacao = int(input("\nDigite o ID da transação: "))
-        except ValueError:
-            print("ID inválido!")
+        transacao = selecionar_transacao(
+            transacoes,
+            "\nDigite o ID da transação (Enter para cancelar): ",
+            "ID não encontrado.",
+        )
+        if transacao is None:
             return
-        for transacao in transacoes:
 
-            if transacao.id == id_transacao:
-                print("Transação apagada com sucesso:", transacao.id)
-                lixeira.append(transacao)
-                transacoes.remove(transacao)
-                return
+        print("Transação apagada com sucesso:", transacao.id)
+        lixeira.append(transacao)
+        transacoes.remove(transacao)
 
-        print("ID não encontrado.")
-
-    def recuperar(self,transacoes,lixeira):
+    def recuperar(self, transacoes, lixeira):
         if not lixeira:
             print("\nA lixeira está vazia.")
             return
@@ -33,12 +31,16 @@ class DeletarTransacao:
         print("Lista de itens excluidos: ")
         for lixo in lixeira:
             imprimir_transacao(lixo)
-        id = int(input("\nNumero do item que quer recuperar: "))
-        for lixo in lixeira:
-            if lixo.id == id:
-                transacoes.insert(lixo.id - 1, lixo)
-                lixeira.remove(lixo)
-                print("Transação recuperada com sucesso:", lixo.id)
-                return
 
-        print("\nNenhum lixo encontrado com esse numero.")
+        lixo = selecionar_transacao(
+            lixeira,
+            "\nNumero do item que quer recuperar (Enter para cancelar): ",
+            "\nNenhum lixo encontrado com esse numero.",
+        )
+        if lixo is None:
+            return
+
+        transacoes.append(lixo)
+        transacoes.sort(key=lambda transacao: transacao.id)
+        lixeira.remove(lixo)
+        print("Transação recuperada com sucesso:", lixo.id)

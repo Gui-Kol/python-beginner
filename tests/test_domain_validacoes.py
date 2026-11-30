@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import pytest
 
 from domain.validacoes import data_valida, normalizar_tipo, valor_valido
@@ -33,13 +35,27 @@ class TestDataValida:
 
 
 class TestValorValido:
-    @pytest.mark.parametrize("valor", [1, 10, 0.01, 1500.5, 1_000_000])
+    @pytest.mark.parametrize(
+        "valor",
+        [1, 10, 0.01, 1500.5, 1_000_000, Decimal("0.01"), Decimal("1500.5")],
+    )
     def test_aceita_numeros_maiores_que_zero(self, valor):
         assert valor_valido(valor) is True
 
     @pytest.mark.parametrize(
         "valor",
-        [0, -1, -0.01, float("inf"), float("-inf"), float("nan")],
+        [
+            0,
+            -1,
+            -0.01,
+            float("inf"),
+            float("-inf"),
+            float("nan"),
+            Decimal("0"),
+            Decimal("-1"),
+            Decimal("Infinity"),
+            Decimal("NaN"),
+        ],
     )
     def test_rejeita_numeros_invalidos(self, valor):
         assert valor_valido(valor) is False

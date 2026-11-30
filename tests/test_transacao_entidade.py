@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 import pytest
 
 from domain.transacao_entidade import Transacao
@@ -9,7 +11,7 @@ class TestCriarTransacao:
 
         assert transacao.id == 1
         assert transacao.data == "01/01/2024"
-        assert transacao.valor == 1500.5
+        assert transacao.valor == Decimal("1500.50")
         assert transacao.tipo == "Entrada"
         assert transacao.descricao == "Salário"
 
@@ -19,6 +21,11 @@ class TestCriarTransacao:
         )
 
         assert transacao.tipo == "Saida"
+
+    def test_converte_o_valor_para_decimal(self):
+        transacao = Transacao("01/01/2024", 0.1, "Entrada", "Centavos")
+
+        assert transacao.valor == Decimal("0.1")
 
     def test_ids_sao_sequenciais(self):
         primeira = Transacao("01/01/2024", 10, "Entrada", "A")
@@ -64,7 +71,7 @@ class TestAtualizarTransacao:
         transacao.atualizar("02/02/2024", 250.75, "saida", "Nova")
 
         assert transacao.data == "02/02/2024"
-        assert transacao.valor == 250.75
+        assert transacao.valor == Decimal("250.75")
         assert transacao.tipo == "Saida"
         assert transacao.descricao == "Nova"
         assert transacao.id == 1
@@ -76,7 +83,7 @@ class TestAtualizarTransacao:
             transacao.atualizar("data-invalida", 500, "Saida", "Nova")
 
         assert transacao.data == "01/01/2024"
-        assert transacao.valor == 100
+        assert transacao.valor == Decimal("100")
         assert transacao.tipo == "Entrada"
         assert transacao.descricao == "Original"
 
@@ -86,5 +93,5 @@ class TestAtualizarTransacao:
         with pytest.raises(ValueError):
             transacao.atualizar("02/02/2024", -5, "Saida", "Nova")
 
-        assert transacao.valor == 100
+        assert transacao.valor == Decimal("100")
         assert transacao.descricao == "Original"

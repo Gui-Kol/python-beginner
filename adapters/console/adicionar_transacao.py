@@ -1,3 +1,4 @@
+from adapters.console.textos import DATA_INVALIDA, TIPO_INVALIDO
 from adapters.console.validacoes import converter_valor
 from domain.transacao_entidade import Transacao
 from domain.validacoes import data_valida, normalizar_tipo
@@ -11,7 +12,7 @@ class AdicionarTransacao:
             data = input(texto_data).strip()
             if data_valida(data):
                 break
-            print("Data inválida! Use o formato dd/mm/aaaa.")
+            print(DATA_INVALIDA)
 
         while True:
             try:
@@ -24,7 +25,7 @@ class AdicionarTransacao:
             tipo = normalizar_tipo(input(texto_tipo))
             if tipo is not None:
                 break
-            print("Tipo inválido! Digite apenas Entrada ou Saída.")
+            print(TIPO_INVALIDO)
 
         descricao = input(texto_descricao).strip()
         return Transacao.criar_transacao(data, valor, tipo, descricao)

@@ -1,3 +1,4 @@
+from decimal import Decimal
 from types import SimpleNamespace
 
 from adapters.console.calcular_saldo import CalcularSaldo
@@ -22,6 +23,16 @@ class TestCalcularSaldo:
         saida = capsys.readouterr().out
         assert "Saldo: R$ 799,00" in saida
         assert "Quantidade de transações: 3" in saida
+
+    def test_soma_valores_decimais_sem_perda(self, capsys):
+        transacoes = [
+            Transacao("01/01/2024", Decimal("0.10"), "Entrada", "A"),
+            Transacao("02/01/2024", Decimal("0.20"), "Entrada", "B"),
+        ]
+
+        CalcularSaldo().calcular(transacoes)
+
+        assert "Saldo: R$ 0,30" in capsys.readouterr().out
 
     def test_saldo_negativo_e_formatado_corretamente(self, capsys):
         transacoes = [

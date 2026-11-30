@@ -1,4 +1,5 @@
 import re
+from decimal import Decimal, InvalidOperation
 
 from domain.validacoes import valor_valido
 
@@ -15,8 +16,8 @@ def converter_valor(texto):
         texto = texto.replace(".", "")
 
     try:
-        valor = float(texto)
-    except ValueError:
+        valor = Decimal(texto)
+    except InvalidOperation:
         raise ValueError("Valor inválido! Digite apenas números.") from None
 
     if not valor_valido(valor):

@@ -1,3 +1,5 @@
+from decimal import Decimal
+
 from adapters.console import formatacao
 
 
@@ -6,8 +8,8 @@ class CalcularSaldo:
         if not transacoes:
             print("Sem nenhuma transação salva!")
             return
-        saldo = float(0)
-        transacoes_total = float(0)
+        saldo = Decimal("0")
+        transacoes_total = 0
         for transacao in transacoes:
             entrada = "Entrada"
             saida = "Saida"
